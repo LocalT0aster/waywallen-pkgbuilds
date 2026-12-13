@@ -1,7 +1,7 @@
 # Maintainer: LocalT0aster <90502400+LocalT0aster@users.noreply.github.com>
 
 pkgname=waywallen-display
-pkgver=0.4.9
+pkgver=0.4.10
 pkgrel=1
 pkgdesc='Desktop integration for waywallen'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('qt6-declarative: KDE Plasma integration' 'gtk4: GNOME Shell integra
 conflicts=('plasma-wallpaper-waywallen')
 replaces=('plasma-wallpaper-waywallen')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e511b33d1d4921fe23be9c33c8831de3293c5725765913601a7e0ec0a47f606a')
+sha256sums=('49d895783711c1c24dd5a702a7db66a002f5676ff338b22d31d9a4b88fe5e4ff')
 
 build() {
   export CFLAGS="${CFLAGS//-Wp,-D_FORTIFY_SOURCE=3/}"
