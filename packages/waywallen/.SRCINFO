@@ -1,17 +1,17 @@
 pkgbase = waywallen
 	pkgdesc = Wallpaper manager for Linux
 	pkgver = 0.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/waywallen/waywallen
 	arch = x86_64
 	license = MIT
 	makedepends = rust
-	makedepends = clang>=22
+	makedepends = clang22
 	makedepends = cmake>=3.28
 	makedepends = git
 	makedepends = git-lfs
-	makedepends = lld
-	makedepends = llvm
+	makedepends = lld22
+	makedepends = llvm22
 	makedepends = ninja
 	makedepends = pkgconf
 	makedepends = protobuf

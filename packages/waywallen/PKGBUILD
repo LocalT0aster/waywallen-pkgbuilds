@@ -2,13 +2,13 @@
 
 pkgname=waywallen
 pkgver=0.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Wallpaper manager for Linux'
 arch=('x86_64')
 url='https://github.com/waywallen/waywallen'
 license=('MIT')
 depends=('ffmpeg' 'glibc' 'libglvnd' 'libpulse' 'libxkbcommon' 'lua>=5.5' 'mesa' 'qt6-base>=6.10' 'qt6-declarative>=6.10' 'qt6-grpc' 'qt6-websockets' 'sqlite' 'vulkan-icd-loader' 'zstd')
-makedepends=('rust' 'clang>=22' 'cmake>=3.28' 'git' 'git-lfs' 'lld' 'llvm' 'ninja' 'pkgconf' 'protobuf' 'qt6-shadertools' 'qt6-tools' 'vulkan-headers')
+makedepends=('rust' 'clang22' 'cmake>=3.28' 'git' 'git-lfs' 'lld22' 'llvm22' 'ninja' 'pkgconf' 'protobuf' 'qt6-shadertools' 'qt6-tools' 'vulkan-headers')
 optdepends=('waywallen-display: desktop integration clients')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
           'lito-v0.8.21-linux-x86_64.tar.gz::https://github.com/litocpp/lito/releases/download/v0.8.21/lito-v0.8.21-linux-x86_64.tar.gz'
@@ -26,8 +26,15 @@ prepare() {
 }
 
 build() {
-  export CC=clang
-  export CXX=clang++
+  # Clang 23 crashes compiling navigation.cpp; upstream builds with Clang 22.
+  # Lito's compiler plugins require an SDK without libraries symlinked outside it.
+  local llvm_sdk="${srcdir}/llvm22"
+  mkdir -p "$llvm_sdk"
+  cp -aL --reflink=auto /usr/lib/llvm22/. "$llvm_sdk/"
+  local llvm_bin="$llvm_sdk/bin"
+  export PATH="$llvm_bin:$PATH"
+  export CC="$llvm_bin/clang"
+  export CXX="$llvm_bin/clang++"
   cd "${pkgname}-${pkgver}"
   lito="${srcdir}/lito-v0.8.21-linux-x86_64/bin/lito"
   "$lito" fetch --locked
@@ -47,6 +54,8 @@ build() {
     --locked \
     --profile release \
     --prefix "${srcdir}/waywallen-stage/usr" \
+    --config "toolchain.cc='$CC'" \
+    --config "toolchain.cxx='$CXX'" \
     --config 'tools.cmake.search-path=["/usr"]'
 }
 
