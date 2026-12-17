@@ -1,8 +1,8 @@
 # Maintainer: LocalT0aster <90502400+LocalT0aster@users.noreply.github.com>
 
 pkgname=waywallen
-pkgver=0.6.3
-pkgrel=5
+pkgver=0.7.1
+pkgrel=1
 pkgdesc='Wallpaper manager for Linux'
 arch=('x86_64')
 url='https://github.com/waywallen/waywallen'
@@ -11,10 +11,10 @@ depends=('ffmpeg' 'glibc' 'libglvnd' 'libpulse' 'libxkbcommon' 'lua>=5.5' 'mesa'
 makedepends=('rust' 'clang>=22' 'cmake>=3.28' 'git' 'git-lfs' 'lld' 'llvm' 'ninja' 'pkgconf' 'protobuf' 'qt6-shadertools' 'qt6-tools' 'vulkan-headers')
 optdepends=('waywallen-display: desktop integration clients')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-          'lito-v0.8.13-linux-x86_64.tar.gz::https://github.com/litocpp/lito/releases/download/v0.8.13/lito-v0.8.13-linux-x86_64.tar.gz'
+          'lito-v0.8.21-linux-x86_64.tar.gz::https://github.com/litocpp/lito/releases/download/v0.8.21/lito-v0.8.21-linux-x86_64.tar.gz'
           'page-popup-fixed-size.patch')
-sha256sums=('d12a87acd2aec7d72da72d4a4f6756d919f3476c5d731925f7c04fd6f76cf96e'
-            '055399f009c95977e6727cce0b0f918bb3fbf51c9f806b5064ece459a31bfc4f'
+sha256sums=('02570bdffa44967e12f3863ee884d41678d9407f463e22557775af34f2429ab0'
+            'ec3da3b0ef8950212b9d31728812384226ba41338a1d6e30d35fb184dcbbaadb'
             '9ce2828eddfe9feab78cbdfe6a2622d9799ab7424a220e8e2f412332558344bf')
 
 prepare() {
@@ -29,7 +29,7 @@ build() {
   export CC=clang
   export CXX=clang++
   cd "${pkgname}-${pkgver}"
-  lito="${srcdir}/lito-v0.8.13-linux-x86_64/bin/lito"
+  lito="${srcdir}/lito-v0.8.21-linux-x86_64/bin/lito"
   "$lito" fetch --locked
   for checkout in "${HOME}/.local/share/lito/git/checkouts/QmlMaterial-"*/*; do
     [[ -d $checkout ]] || continue
